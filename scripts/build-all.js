@@ -85,3 +85,6 @@ function main() {
 }
 
 main();
+
+// Every page carries the content and referrer policy from security.json; write it onto the pages just built.
+require('child_process').execFileSync('python3', [require('path').join(__dirname, 'sync-security-meta.py'), '--write'], { stdio: 'inherit' });

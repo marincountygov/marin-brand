@@ -53,7 +53,7 @@ def check_page(browser, base, slug):
 
     # Share copies the link and says so.
     page.click("[data-action=share]")
-    page.wait_for_function("document.querySelector('.doc-action-status').textContent.trim() !== ''")
+    page.wait_for_function("() => document.querySelector('.doc-action-status').textContent.trim() !== ''")
     require(page.evaluate("navigator.clipboard.readText()").rstrip("/") == url.rstrip("/"), f"{slug}: Share copies the page link")
 
     # Every logo card has a way to download.
