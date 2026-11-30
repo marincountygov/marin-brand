@@ -251,7 +251,7 @@ function buildBrand(slug) {
     const pms = color.pms ? (typeof color.pms === "string" ? color.pms : Object.entries(color.pms).map(([k, v]) => `${k} ${v}`).join(" / ")) : "";
     return `
           <div class="swatch">
-            <div class="swatch__block" style="background:${esc(color.hex)}"></div>
+            <div class="swatch__block"><svg width="100%" height="100%" aria-hidden="true" focusable="false"><rect width="100%" height="100%" fill="${esc(color.hex)}"/></svg></div>
             <div class="swatch__meta">
               <h3>${esc(color.name)}</h3>
               <dl>
@@ -270,7 +270,7 @@ function buildBrand(slug) {
     if (!metallic || !gold) return "";
     return `
           <div class="swatch">
-            <div class="swatch__block" style="background:${esc(gold.hex)}"></div>
+            <div class="swatch__block"><svg width="100%" height="100%" aria-hidden="true" focusable="false"><rect width="100%" height="100%" fill="${esc(gold.hex)}"/></svg></div>
             <div class="swatch__meta">
               <h3>Metallic Gold</h3>
               <dl>
