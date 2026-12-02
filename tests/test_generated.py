@@ -61,6 +61,17 @@ class GeneratedBrandTests(unittest.TestCase):
             stale = [str(p) for p in pages if (ROOT / p).read_text(encoding="utf-8") != (copy / p).read_text(encoding="utf-8")]
             self.assertEqual(stale, [], f"These pages differ from what the generators produce; run node scripts/build-all.js: {stale}")
 
+    def test_every_brand_page_has_the_shared_header_and_no_breadcrumb(self):
+        # The brand pages once drew an older header with a breadcrumb. They are two folders below the root, so the
+        # app name links home through body[data-app-root].
+        bad = []
+        for p in (ROOT / "brands").glob("*/index.html"):
+            text = p.read_text(encoding="utf-8")
+            if (text.count("<marin-app-header") != 1 or 'data-app-root="../../"' not in text or 'title-heading="false"' not in text
+                    or "site-header" in text or "breadcrumb" in text or "docs-brand-icon" in text):
+                bad.append(str(p.relative_to(ROOT)))
+        self.assertEqual(bad, [], f"Fix scripts/build-brand.js, then run node scripts/build-all.js: {bad}")
+
     def test_generation_is_repeatable(self):
         with tempfile.TemporaryDirectory() as temp:
             copy = Path(temp) / "repo"
