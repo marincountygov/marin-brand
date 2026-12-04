@@ -52,8 +52,9 @@ def check_page(browser, base, slug):
     require(icon_only == 0, f"{slug}: icon-only buttons have a tooltip")
 
     # Share copies the link and says so.
-    page.click("[data-action=share]")
-    page.wait_for_function("() => document.querySelector('.doc-action-status').textContent.trim() !== ''")
+    page.click("marin-actions[context=page] [data-marin-action=share]")
+    page.click("marin-actions[context=page] button[data-share=link]")
+    page.wait_for_function("() => document.querySelector('marin-actions[context=page] .action-status').textContent === 'Link copied.'")
     require(page.evaluate("navigator.clipboard.readText()").rstrip("/") == url.rstrip("/"), f"{slug}: Share copies the page link")
 
     # Every logo card has a way to download.
