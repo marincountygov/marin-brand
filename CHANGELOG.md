@@ -4,6 +4,7 @@ Tracks changes to this repo's own content and tooling — the `brands/` data, th
 
 ## Unreleased
 
+- Update the vendored Marin App Shell to 2.20.0. Every phone, email, file and outside link now shows an icon and words that say what it does, and outside links open in the same tab. `scripts/check.sh` runs `audit-links.py`.
 - The button that copies a page's address is now "Copy link" with the link icon, not "Share" with the share icon.
 
 - Write `brands.json` at the repo root when the generators run. It lists each brand that has a QR code logo, in A to Z order, so Marin Links can offer new brands without a hand-kept list.
