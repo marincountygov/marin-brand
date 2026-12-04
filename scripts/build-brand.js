@@ -389,12 +389,7 @@ function buildBrand(slug) {
           <p class="doc-description">${esc(data.purpose.summary)}</p>
           ${data.brand.website ? `<p class="doc-website">Website: <a href="${esc(data.brand.website)}">${esc(data.brand.website.replace(/^https?:\/\//, "").replace(/\/$/, ""))}</a></p>` : ""}
           ${data.brand.lastUpdated ? `<p class="doc-updated">Updated ${esc(data.brand.lastUpdated)}</p>` : ""}
-          <div class="doc-actions">
-            <div class="action-group" role="group" aria-label="Page actions">
-              <button type="button" class="action-button" data-action="share" data-icon="link" aria-label="Copy link" title="Copy link"></button>
-            </div>
-            <span class="doc-action-status" role="status" aria-live="polite"></span>
-          </div>
+          <marin-actions context="page" for="article.content" file-name="${esc(slug)}"></marin-actions>
 ${sections.map((s) => s.html).join("\n")}
         </article>
         <aside class="toc" aria-label="On this page">
