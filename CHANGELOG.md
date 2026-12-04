@@ -4,6 +4,7 @@ Tracks changes to this repo's own content and tooling — the `brands/` data, th
 
 ## Unreleased
 
+- Update the vendored Marin App Shell to 2.22.0. The action buttons are icons only, with no word beside each icon.
 - Update the vendored Marin App Shell to 2.21.2. Every page has the shared action buttons below its title (Share, Bookmark and Print, and on a brand page Copy and Download of the page), in place of the lone Copy link button. `scripts/check.sh` runs `audit-actions.py`.
 - Update the vendored Marin App Shell to 2.20.0. Every phone, email, file and outside link now shows an icon and words that say what it does, and outside links open in the same tab. `scripts/check.sh` runs `audit-links.py`.
 - The button that copies a page's address is now "Copy link" with the link icon, not "Share" with the share icon.
