@@ -5,6 +5,12 @@
   margin-top: 0.75rem;
 }
 
+/* A logo card's Download button sits at the card's bottom left, like the plain link above. */
+.logo-card > marin-actions {
+  justify-content: flex-start;
+  margin: 0.75rem 0 0;
+}
+
 .logo-grid,
 .swatch-grid {
   display: grid;
