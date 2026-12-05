@@ -74,29 +74,25 @@ function buildBrand(slug) {
 
   // `downloads` is optional: a list of { file, label? } for assets offered in
   // more than one format (e.g. SVG + PNG). Without it, the preview file is
-  // the single download, as before.
-  function downloadButton(id, name, preview, downloads) {
+  // the single download. The shell draws the Download button or menu
+  // (<marin-actions context="image">); assets/brand-page.js gives it the files.
+  function downloadButton(name, preview, downloads) {
     const files = downloads && downloads.length
       ? downloads.map((d) => ({ href: d.file, label: d.label || (d.file.split(".").pop() || "").toUpperCase() }))
       : preview
         ? [{ href: preview, label: (preview.split(".").pop() || "").toUpperCase() }]
         : [];
     if (!files.length) return "";
-    if (files.length === 1) {
+    // A file on another site (the County's asset server) cannot be fetched by the page, so it stays a plain link.
+    if (files.length === 1 && /^https?:/.test(files[0].href)) {
       const only = files[0];
       return `
               <div class="logo-card__download">
                 <a class="action-button" href="${esc(only.href)}" download data-icon="download" aria-label="Download ${esc(name)} as ${esc(only.label)}" title="Download ${esc(only.label)}"></a>
               </div>`;
     }
-    const panelId = `download-${id}-panel`;
     return `
-              <div class="menu logo-card__download">
-                <button type="button" class="action-button menu-toggle" data-icon="download" aria-expanded="false" aria-controls="${esc(panelId)}" aria-label="Download ${esc(name)}, choose a format" title="Download"><svg class="menu-toggle__caret" aria-hidden="true" viewBox="0 0 16 16"><path d="M4 6l4 4 4-4"/></svg></button>
-                <div id="${esc(panelId)}" class="menu-panel" hidden>
-                  ${files.map((f) => `<a href="${esc(f.href)}" download aria-label="Download ${esc(name)} as ${esc(f.label)}">${esc(f.label)}</a>`).join("\n                  ")}
-                </div>
-              </div>`;
+              <marin-actions context="image" actions="download" item="${esc(name)}" data-logo-files="${esc(JSON.stringify(files))}"></marin-actions>`;
   }
 
   function logoCard(variant) {
@@ -111,7 +107,7 @@ function buildBrand(slug) {
               ${variant.usage ? `<p>${esc(variant.usage)}</p>` : ""}${logoCardMeta([
       { label: "Minimum width", value: variant.minimumWidthInches ? `${esc(variant.minimumWidthInches)}"` : "" },
     ])}
-              ${downloadButton(variant.id, variant.name, variant.preview, variant.downloads)}
+              ${downloadButton(variant.name, variant.preview, variant.downloads)}
             </article>`;
   }
 
@@ -127,7 +123,7 @@ function buildBrand(slug) {
               <h3>${esc(item.name)}</h3>
               ${item.description ? `<p>${esc(item.description)}</p>` : ""}
               ${item.usage ? `<p>${esc(item.usage)}</p>` : ""}
-              ${downloadButton(item.id, item.name, item.preview)}
+              ${downloadButton(item.name, item.preview)}
             </article>`;
   }
 
@@ -158,7 +154,7 @@ function buildBrand(slug) {
                 <img src="${esc(graphicMark.preview)}" alt="${esc(graphicMark.name)} preview" loading="lazy">
               </div>
               <h3>${esc(graphicMark.name)}</h3>
-              ${downloadButton("logo-graphic", graphicMark.name, graphicMark.preview)}
+              ${downloadButton(graphicMark.name, graphicMark.preview)}
             </article>
           </div>` : ""}
           ${qrCodeLogos}
@@ -176,7 +172,7 @@ function buildBrand(slug) {
               <h3>${esc(item.name)}</h3>
               ${item.description ? `<p>${esc(item.description)}</p>` : ""}
               ${item.usage ? `<p>${esc(item.usage)}</p>` : ""}
-              ${downloadButton(item.id, item.name, item.preview)}
+              ${downloadButton(item.name, item.preview)}
             </article>`;
   }
 
@@ -228,7 +224,7 @@ function buildBrand(slug) {
               </div>` : ""}
               <h3>${esc(asset.name)}</h3>
               ${asset.description ? `<p>${esc(asset.description)}</p>` : ""}
-              ${downloadButton(asset.id, asset.name, asset.downloadUrl || asset.preview)}
+              ${downloadButton(asset.name, asset.downloadUrl || asset.preview)}
               ${(asset.captions || []).map(captionBlock).join("")}
             </article>`;
   }
@@ -402,6 +398,7 @@ ${sections.map((s) => s.html).join("\n")}
     </main>
     <marin-app-footer app-name="Marin Brand Center" app-url="../../"></marin-app-footer>
     <script src="../../vendor/marinos/marinos.js" defer></script>
+    <script src="../../assets/brand-page.js" defer></script>
   </body>
 </html>
 `;

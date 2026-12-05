@@ -8,6 +8,7 @@ Needs Playwright for Python with Chromium.  Run: python3 tests/browser_brand.py
 """
 from __future__ import annotations
 
+import json
 import sys
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
@@ -63,22 +64,39 @@ def check_page(browser, base, slug):
     for i in range(cards.count()):
         card = cards.nth(i)
         direct = card.locator("a.action-button[download]")
-        menu = card.locator("button.menu-toggle")
-        require(direct.count() + menu.count() == 1, f"{slug}: logo {i + 1} has exactly one download control")
+        shell = card.locator("marin-actions[context=image] [data-marin-action=download]")
+        require(direct.count() + shell.count() == 1, f"{slug}: logo {i + 1} has exactly one download control")
         if direct.count():
             href = direct.get_attribute("href")
-            if href.startswith("https://"):
-                pass  # hosted by the County; the page only has to link to it
-            else:
-                require(href and (ROOT / "brands" / slug / href).is_file(), f"{slug}: logo {i + 1} download file exists ({href})")
+            require(href.startswith("https://"), f"{slug}: logo {i + 1}: only a file on another site stays a plain link ({href})")
             require(direct.get_attribute("aria-label").startswith("Download "), f"{slug}: logo {i + 1} download is named")
-        else:
-            toggle = menu.first
+            continue
+        files = json.loads(card.locator("marin-actions[data-logo-files]").get_attribute("data-logo-files"))
+        for f in files:
+            require((ROOT / "brands" / slug / f["href"]).is_file(), f"{slug}: logo {i + 1} download file exists ({f['href']})")
+        toggle = shell.first
+        require(toggle.get_attribute("aria-label").startswith("Download "), f"{slug}: logo {i + 1} download is named")
+        if len(files) > 1:
             require(toggle.get_attribute("aria-expanded") == "false", f"{slug}: menu starts closed")
             toggle.click()
-            require(toggle.get_attribute("aria-expanded") == "true" and card.locator(".menu-panel a:visible").count() >= 2, f"{slug}: the menu opens with its formats")
+            items = card.locator(".menu-panel button:visible")
+            require(toggle.get_attribute("aria-expanded") == "true" and items.all_text_contents() == [f["label"] for f in files], f"{slug}: the menu opens with its formats")
             page.keyboard.press("Escape")
             require(toggle.get_attribute("aria-expanded") == "false", f"{slug}: Escape closes the menu")
+            toggle.click()
+            target = items.first
+        else:
+            target = toggle
+        if i:
+            if len(files) > 1:
+                page.keyboard.press("Escape")
+            continue  # one real download a page: the browser holds back many automatic downloads from one page
+        with page.expect_download() as info:
+            target.click()
+        expected = files[0]["href"].split("/")[-1]
+        require(info.value.suggested_filename == expected, f"{slug}: logo {i + 1} downloads as {expected}: {info.value.suggested_filename}")
+        status = card.locator("marin-actions .action-status[role=status]")
+        page.wait_for_function("el => el.textContent.endsWith('file downloaded.')", arg=status.element_handle())
 
     # "On this page" links go to real sections.
     for href in set(page.evaluate("[...document.querySelectorAll('.toc a[href^=\"#\"]')].map((a) => a.getAttribute('href'))")):
