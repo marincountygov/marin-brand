@@ -15,17 +15,10 @@
 const fs = require("fs");
 const path = require("path");
 const { buildBrand } = require("./build-brand");
+const { marinCards } = require("../vendor/marinos/card.js");
 
 const repoRoot = path.join(__dirname, "..");
 const brandsDir = path.join(repoRoot, "brands");
-
-function esc(value) {
-  return String(value ?? "")
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;");
-}
 
 function main() {
   const slugs = fs
@@ -39,21 +32,13 @@ function main() {
 
   for (const slug of slugs) buildBrand(slug);
 
-  const cards = slugs
-    .map((slug) => {
-      const data = JSON.parse(fs.readFileSync(path.join(brandsDir, slug, "brand.json"), "utf8"));
-      const preferred = (data.logos?.variants || []).find((v) => v.preferred) || data.logos?.variants?.[0];
-      const preview = preferred?.preview;
-      return (
-        `<article class="app-card directory-card">` +
-        (preview
-          ? `<img class="brand-card__preview" src="brands/${esc(slug)}/${esc(preview)}" alt="" loading="lazy">`
-          : "") +
-        `<h3><a href="brands/${esc(slug)}/">${esc(data.brand.name)}</a></h3>` +
-        `</article>`
-      );
-    })
-    .join("\n          ");
+  // The shell draws each brand's card: its logo, and its name.
+  const cards = marinCards(slugs.map((slug) => {
+    const data = JSON.parse(fs.readFileSync(path.join(brandsDir, slug, "brand.json"), "utf8"));
+    const preferred = (data.logos?.variants || []).find((v) => v.preferred) || data.logos?.variants?.[0];
+    const preview = preferred?.preview;
+    return { id: slug, name: data.brand.name, href: `brands/${slug}/`, ...(preview ? { image: `brands/${slug}/${preview}` } : {}) };
+  }), { tag: "article", actions: false }).replace(/<\/article>(?=<article)/g, "</article>\n          ");
 
   const indexPath = path.join(repoRoot, "index.html");
   const indexHtml = fs.readFileSync(indexPath, "utf8");
