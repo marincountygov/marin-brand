@@ -11,6 +11,8 @@
 
 const fs = require("fs");
 const path = require("path");
+const { metaDescription, appDescription } = require("../vendor/marinos/description.js");
+const APP_DESCRIPTION = appDescription(path.join(__dirname, ".."));
 
 const repoRoot = path.join(__dirname, "..");
 
@@ -370,14 +372,14 @@ function buildBrand(slug) {
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>${esc(data.brand.name)} | Marin Brand Center</title><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='10' fill='%23000'/%3E%3Cg fill='none' stroke='%23e5b53b' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round' transform='translate(9,9) scale(1.25)'%3E%3Cpath d='M11 17a4 4 0 0 1-8 0V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2Z'/%3E%3Cpath d='M16.7 13H19a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2H7'/%3E%3Cpath d='M 7 17h.01'/%3E%3Cpath d='m11 8 2.3-2.3a2.4 2.4 0 0 1 3.404.004L18.6 7.6a2.4 2.4 0 0 1 .026 3.434L9.9 19.8'/%3E%3C/g%3E%3C/svg%3E">
-    <meta name="description" content="${esc(data.purpose.summary)}">
+    <meta name="description" content="${esc(metaDescription(data.purpose.summary, `${data.brand.name}, a Marin brand.`))}">
     <link rel="stylesheet" href="../../vendor/marinos/marinos.css">
     <link rel="stylesheet" href="styles.css">
   </head>
   <body data-app-id="marin-brand" data-app-root="../../">
     <a class="skip-link" href="#main">Skip to main content</a>
     <marin-os-banner></marin-os-banner>
-    <marin-app-header app-name="Marin Brand Center" app-description="Logo, color, and typography reference for Marin brands." title-heading="false"><template data-icon><svg viewBox="0 0 24 24"><path d="M11 17a4 4 0 0 1-8 0V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2Z"/><path d="M16.7 13H19a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2H7"/><path d="M 7 17h.01"/><path d="m11 8 2.3-2.3a2.4 2.4 0 0 1 3.404.004L18.6 7.6a2.4 2.4 0 0 1 .026 3.434L9.9 19.8"/></svg></template></marin-app-header>
+    <marin-app-header app-name="Marin Brand Center" app-description="${esc(APP_DESCRIPTION)}" title-heading="false"><template data-icon><svg viewBox="0 0 24 24"><path d="M11 17a4 4 0 0 1-8 0V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2Z"/><path d="M16.7 13H19a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2H7"/><path d="M 7 17h.01"/><path d="m11 8 2.3-2.3a2.4 2.4 0 0 1 3.404.004L18.6 7.6a2.4 2.4 0 0 1 .026 3.434L9.9 19.8"/></svg></template></marin-app-header>
     <main id="main" class="page" tabindex="-1">
       <div class="docs-layout">
         <article class="content">
