@@ -2,6 +2,7 @@ schema: 1
 
 project:
   name: Marin Brand Center
+  description: Find logos, colors and fonts for Marin brands
   repo: marin-brand
   type: docs
   owner: County of Marin
@@ -9,7 +10,7 @@ project:
   status: alpha
 
 platform:
-  shell: 3.4.0
+  shell: 3.7.0
   template: 1.2.1
 
 deployment:

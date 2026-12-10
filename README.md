@@ -1,6 +1,8 @@
 # Marin Brand Center
 
-Logo, color, and typography reference for Marin brands — County of Marin today, with room for others (Marin County Parks, etc.) as they're added. Guides County staff, designers, and vendors in applying each brand consistently.
+Find logos, colors and fonts for Marin brands
+
+It covers the County of Marin brand today, with room for others (Marin County Parks, etc.) as they're added. It guides County staff, designers, and vendors in applying each brand consistently.
 
 - **Purpose:** One place to find a brand's approved logos, color palette, typography, and file-format guidance.
 - **Audience:** Public — County staff, designers, and vendors.
