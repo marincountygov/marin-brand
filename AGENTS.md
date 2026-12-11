@@ -14,6 +14,16 @@ Each brand lives in its own `brands/<slug>/` folder. The brand data is edited in
 4. If a change needs to touch `scripts/build-brand.js`'s generated HTML shape (not just `brand.json` content), keep it data-driven — the goal is that a future brand never needs a code change, only a new `brand.json`.
 5. Keep the default view immediately functional — info/how-to content belongs in the About tab, not stacked above or alongside the content.
 
+## Outside code
+
+Do not add a library, package, font, GitHub Action, container, outside script or copied code on your own. This goes for people and tools, tests included.
+
+1. Try without it: the browser, Node or Python, the App Shell, Marin UI, or something already on `marin-digital-standards/security/approved-dependencies.json`.
+2. If that does not work, stop. Fill in the request form in `marin-digital-standards/security/dependencies.md` and give it to the platform owner.
+3. Add it only after the list has it, at the exact version listed.
+
+`.github/workflows/shared-checks.yml` checks every pull request against the list. Never change that file, or hide a file from the check, to make it pass.
+
 ## Before finishing
 
 Run `bash scripts/check.sh` (shell integrity, the button audit, `node scripts/validate-brand.js`, and `tests/test_generated.py`, which fails when a generated page is out of date, a referenced file is missing, or a color is not printed as text) and `bash scripts/check.sh --browser` (adds `tests/browser_brand.py`, which needs Playwright for Python with Chromium). Also manually verify: `node scripts/validate-brand.js` passes, `node scripts/build-all.js` runs clean and is idempotent (no diff on a second run with no data changes), and against the review checklist in `marin-skills/marin-app-builder/SKILL.md`: metadata placeholders replaced, nav includes About and Updates, accessibility basics, no invented components.
