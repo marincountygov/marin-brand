@@ -4,6 +4,7 @@ Tracks changes to this repo's own content and tooling — the `brands/` data, th
 
 ## Unreleased
 
+- The app can be added to a phone's, tablet's or computer's home screen, and its pages open offline after one visit with a connection.
 - Update the vendored Marin App Shell to 2.22.3. Each logo card's Download button or menu (SVG, PNG) is the shared image action group, which saves the file under its own name and says what happened. A file on another site stays a plain link, since the page cannot fetch it.
 - Update the vendored Marin App Shell to 2.22.0. The action buttons are icons only, with no word beside each icon.
 - Update the vendored Marin App Shell to 2.21.2. Every page has the shared action buttons below its title (Share, Bookmark and Print, and on a brand page Copy and Download of the page), in place of the lone Copy link button. `scripts/check.sh` runs `audit-actions.py`.

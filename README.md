@@ -45,6 +45,10 @@ Two different things, both already correctly separate, and this repo doesn't cha
 - **`marin-digital-standards/brand/`** is the short, prescriptive *standard* for MarinOS's own digital products — what typeface digital UI actually uses, how gold is and isn't used as a color, etc.
 - **This repo** is the richer *reference library* for each brand's full identity — every logo variant, the complete color palette with print values, and (for County of Marin) the original 2014 print guide's own guidance, including where it's been deliberately superseded for digital use. A brand's `typography.digitalImplementation` field is exactly that cross-reference, already present in the migrated County of Marin content.
 
+## Home screen
+
+The app can be added to a phone's, tablet's or computer's home screen, where it opens in its own window. After one visit with a connection, its pages open offline, and a notice says what needs a connection. It comes from the shared App Shell (`pwa:` in `marin.yml`).
+
 ## Security
 
 This app ships with `security.json`, `SECURITY.md`, and a `#security` section — see [`SECURITY.md`](SECURITY.md). It uses the `public-web` profile, not the template's default `internal`, since this Brand Center explicitly serves external designers and vendors, not County staff alone.
